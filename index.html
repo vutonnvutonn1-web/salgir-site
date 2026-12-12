@@ -34,12 +34,14 @@
 
 
 
+
 <style id="salgir-portrait-fix">
 div:has(> img[src*="hero-portrait"]),
 figure:has(> img[src*="hero-portrait"]) {
     background-color: #08080A !important;
     border: none !important;
     box-shadow: none !important;
+    padding: 0 !important;
 }
 div:has(> img[src*="hero-portrait"])::before,
 div:has(> img[src*="hero-portrait"])::after,
@@ -53,12 +55,13 @@ img[src*="hero-portrait"] {
     box-sizing: border-box !important;
     width: 100% !important;
     height: 100% !important;
-    padding: 8px 2% 8px !important;
+    padding: 0 !important;
+    margin: 0 !important;
     object-fit: contain !important;
     object-position: center center !important;
     background-color: #08080A !important;
-    --fade-x: linear-gradient(to right, transparent 0%, transparent 18%, #000 28%, #000 72%, transparent 82%, transparent 100%);
-    --fade-y: linear-gradient(to bottom, transparent 0%, #000 6%, #000 88%, transparent 100%);
+    --fade-x: linear-gradient(to right, transparent 0%, transparent 23%, #000 34%, #000 66%, transparent 77%, transparent 100%);
+    --fade-y: linear-gradient(to bottom, transparent 0%, #000 7%, #000 90%, transparent 100%);
     -webkit-mask-image: var(--fade-x), var(--fade-y) !important;
     -webkit-mask-composite: source-in !important;
     mask-image: var(--fade-x), var(--fade-y) !important;
