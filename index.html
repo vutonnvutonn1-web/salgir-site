@@ -18,6 +18,53 @@
 @media(max-width:700px){header{height:60px}nav{display:none}.hero{min-height:720px;align-items:end}.art{width:100%;height:62%;top:-2%;right:-12%;mask-image:linear-gradient(to top,transparent,#000 32%)}.heroCopy{width:100%;padding:290px 0 65px}.hero h1{font-size:clamp(3.7rem,15.2vw,6rem);margin:12px 0}.manifest{max-width:370px;margin:18px 0 24px}.heroFoot .meta:last-child{display:none}.deck,.story{grid-template-columns:1fr}.queue{border:0;border-top:1px solid var(--line)}section.block{padding-top:54px}.platforms{grid-template-columns:repeat(2,1fr)}.platform{gap:18px;padding:16px}.gallery{grid-template-columns:1fr}.poster{aspect-ratio:2.45}.story{gap:22px;padding:35px 0}.secHead>span{display:none}.action{padding:12px 15px}.genre{max-width:310px}.heroFoot,.meta{font-size:.62rem}footer{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="salgir-portrait-fix">
+div:has(> img[src*="hero-portrait"]),
+figure:has(> img[src*="hero-portrait"]) {
+    background-color: #08080A !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+div:has(> img[src*="hero-portrait"])::before,
+div:has(> img[src*="hero-portrait"])::after,
+figure:has(> img[src*="hero-portrait"])::before,
+figure:has(> img[src*="hero-portrait"])::after,
+div:has(> img[src*="hero-portrait"]) > svg,
+figure:has(> img[src*="hero-portrait"]) > svg {
+    display: none !important;
+}
+img[src*="hero-portrait"] {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 8px 2% 8px !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    background-color: #08080A !important;
+    --fade-x: linear-gradient(to right, transparent 0%, transparent 18%, #000 28%, #000 72%, transparent 82%, transparent 100%);
+    --fade-y: linear-gradient(to bottom, transparent 0%, #000 6%, #000 88%, transparent 100%);
+    -webkit-mask-image: var(--fade-x), var(--fade-y) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-image: var(--fade-x), var(--fade-y) !important;
+    mask-composite: intersect !important;
+}
+</style>
 </head>
 <body>
 <a class="skip action primary" href="#music">К плееру</a>
