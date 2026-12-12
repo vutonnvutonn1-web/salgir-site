@@ -95,6 +95,17 @@ img[src*="hero-portrait"] {
     }
 }
 </style>
+
+<style id="mobile-portrait-fix">
+@media (max-width: 768px) {
+  img, .portrait, .hero-img, .artist-photo, [class*="portrait"] img, [class*="hero"] img {
+    object-fit: contain !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 75vh !important;
+  }
+}
+</style>
 </head>
 <body>
 <a class="skip action primary" href="#music">К плееру</a>
