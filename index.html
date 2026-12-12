@@ -36,6 +36,7 @@
 
 
 
+
 <style id="salgir-portrait-fix">
 div:has(> img[src*="hero-portrait"]),
 figure:has(> img[src*="hero-portrait"]) {
@@ -44,7 +45,7 @@ figure:has(> img[src*="hero-portrait"]) {
     box-shadow: none !important;
     padding: 0 !important;
     height: 100% !important;
-    min-height: 540px !important;
+    min-height: 610px !important;
     max-height: none !important;
     aspect-ratio: auto !important;
 }
@@ -60,15 +61,20 @@ img[src*="hero-portrait"] {
     box-sizing: border-box !important;
     width: 100% !important;
     height: 100% !important;
-    min-height: 540px !important;
+    min-height: 610px !important;
     max-height: none !important;
     padding: 0 !important;
     margin: 0 !important;
     object-fit: contain !important;
     object-position: center center !important;
     background-color: #08080A !important;
-    -webkit-mask-image: radial-gradient(ellipse 46% 52% at 50% 48%, #000 46%, transparent 94%) !important;
-    mask-image: radial-gradient(ellipse 46% 52% at 50% 48%, #000 46%, transparent 94%) !important;
+    /* Широкая центральная зона 100% видимости — руки, локти и татуировка вообще не затеняются */
+    --fade-x: linear-gradient(to right, transparent 0%, transparent 18%, #000 24%, #000 76%, transparent 82%, transparent 100%);
+    --fade-y: linear-gradient(to bottom, transparent 0%, #000 5%, #000 92%, transparent 100%);
+    -webkit-mask-image: var(--fade-x), var(--fade-y) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-image: var(--fade-x), var(--fade-y) !important;
+    mask-composite: intersect !important;
 }
 </style>
 </head>
